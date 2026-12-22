@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 그림 운세 — 세 장의 그림 중 하나를 고르세요</title>
+  <meta
+    name="description"
+    content="뒤집어진 세 장의 한국화 그림 중 마음이 이끄는 한 장을 선택해 오늘의 운세와 행운의 색, 물건, 시간을 확인해 보세요."
+  />
+  <meta property="og:title" content="오늘의 그림 운세" />
+  <meta
+    property="og:description"
+    content="뒤집어진 세 장의 그림 중 하나를 골라 오늘의 운세를 뽑아보세요."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231D2B3A'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23D6B87A' stroke-width='2.5'/%3E%3Cpath d='M36 20a13 13 0 1 0 0 24 10.5 10.5 0 1 1 0-24z' fill='%23D6B87A'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="masthead">
+      <p class="date-line" id="today-date" aria-live="polite"></p>
+      <h1 class="site-title">오늘의 그림 운세</h1>
+      <p class="site-subtitle" id="stage-prompt">
+        뒤집어진 세 장의 그림 중 마음이 이끄는 한 장을 선택해 보세요.
+      </p>
+    </header>
+
+    <main class="main-content">
+      <section class="card-stage-section" aria-label="운세 카드 선택 영역">
+        <div class="card-stage" id="card-stage" role="group" aria-label="뒤집어진 그림 카드 3장">
+          <div class="card-slot" data-index="0">
+            <button
+              type="button"
+              class="fortune-card"
+              id="card-0"
+              data-index="0"
+              aria-label="첫 번째 뒤집어진 그림 선택"
+              aria-pressed="false"
+            >
+              <span class="card-inner">
+                <span class="card-face card-face--back">
+                  <img
+                    src="./assets/card_back.jpg"
+                    alt="뒤집어진 운세 카드 뒷면"
+                    class="card-artwork"
+                    draggable="false"
+                  />
+                  <span class="card-sheen" aria-hidden="true"></span>
+                </span>
+                <span class="card-face card-face--front">
+                  <img
+                    src=""
+                    alt=""
+                    class="card-artwork card-front-img"
+                    draggable="false"
+                  />
+                  <span class="card-frame-inset" aria-hidden="true"></span>
+                </span>
+              </span>
+            </button>
+            <span class="card-caption" id="card-caption-0">첫 번째</span>
+          </div>
+
+          <div class="card-slot" data-index="1">
+            <button
+              type="button"
+              class="fortune-card"
+              id="card-1"
+              data-index="1"
+              aria-label="두 번째 뒤집어진 그림 선택"
+              aria-pressed="false"
+            >
+              <span class="card-inner">
+                <span class="card-face card-face--back">
+                  <img
+                    src="./assets/card_back.jpg"
+                    alt="뒤집어진 운세 카드 뒷면"
+                    class="card-artwork"
+                    draggable="false"
+                  />
+                  <span class="card-sheen" aria-hidden="true"></span>
+                </span>
+                <span class="card-face card-face--front">
+                  <img
+                    src=""
+                    alt=""
+                    class="card-artwork card-front-img"
+                    draggable="false"
+                  />
+                  <span class="card-frame-inset" aria-hidden="true"></span>
+                </span>
+              </span>
+            </button>
+            <span class="card-caption" id="card-caption-1">두 번째</span>
+          </div>
+
+          <div class="card-slot" data-index="2">
+            <button
+              type="button"
+              class="fortune-card"
+              id="card-2"
+              data-index="2"
+              aria-label="세 번째 뒤집어진 그림 선택"
+              aria-pressed="false"
+            >
+              <span class="card-inner">
+                <span class="card-face card-face--back">
+                  <img
+                    src="./assets/card_back.jpg"
+                    alt="뒤집어진 운세 카드 뒷면"
+                    class="card-artwork"
+                    draggable="false"
+                  />
+                  <span class="card-sheen" aria-hidden="true"></span>
+                </span>
+                <span class="card-face card-face--front">
+                  <img
+                    src=""
+                    alt=""
+                    class="card-artwork card-front-img"
+                    draggable="false"
+                  />
+                  <span class="card-frame-inset" aria-hidden="true"></span>
+                </span>
+              </span>
+            </button>
+            <span class="card-caption" id="card-caption-2">세 번째</span>
+          </div>
+        </div>
+
+        <div class="stage-controls" id="stage-controls">
+          <button type="button" class="btn-ghost" id="btn-shuffle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>카드 다시 섞기</span>
+          </button>
+          <span class="keyboard-hint" aria-hidden="true">키보드 1 · 2 · 3</span>
+        </div>
+      </section>
+
+      <section
+        class="reading-sheet"
+        id="result-panel"
+        aria-live="polite"
+        aria-label="오늘의 운세 해석"
+        hidden
+      >
+        <div class="reading-header">
+          <div class="reading-title-group">
+            <p class="reading-eyebrow" id="result-eyebrow">선택한 그림</p>
+            <h2 class="reading-title" id="result-title"></h2>
+            <p class="reading-poetic" id="result-headline"></p>
+          </div>
+          <div class="seal-stamp" id="result-seal" aria-label="운세 등급">
+            <span class="seal-text" id="result-grade"></span>
+          </div>
+        </div>
+
+        <p class="reading-summary" id="result-summary"></p>
+
+        <div class="reading-aspects">
+          <article class="aspect-item">
+            <div class="aspect-top">
+              <h3 class="aspect-label">총운</h3>
+              <div class="score-dots" id="result-score" aria-label="오늘의 기운 지수"></div>
+            </div>
+            <p class="aspect-text" id="result-overall"></p>
+          </article>
+
+          <article class="aspect-item">
+            <div class="aspect-top">
+              <h3 class="aspect-label">인연 · 관계</h3>
+            </div>
+            <p class="aspect-text" id="result-love"></p>
+          </article>
+
+          <article class="aspect-item">
+            <div class="aspect-top">
+              <h3 class="aspect-label">일 · 학업</h3>
+            </div>
+            <p class="aspect-text" id="result-work"></p>
+          </article>
+
+          <article class="aspect-item">
+            <div class="aspect-top">
+              <h3 class="aspect-label">재물 · 흐름</h3>
+            </div>
+            <p class="aspect-text" id="result-wealth"></p>
+          </article>
+        </div>
+
+        <dl class="lucky-strip">
+          <div class="lucky-item">
+            <dt>행운의 색</dt>
+            <dd>
+              <span class="color-swatch" id="result-color-swatch" aria-hidden="true"></span>
+              <span id="result-color"></span>
+            </dd>
+          </div>
+          <div class="lucky-item">
+            <dt>행운의 물건</dt>
+            <dd id="result-item"></dd>
+          </div>
+          <div class="lucky-item">
+            <dt>행운의 시간</dt>
+            <dd id="result-time"></dd>
+          </div>
+        </dl>
+
+        <div class="reading-actions">
+          <div class="reading-actions-left">
+            <button type="button" class="btn-primary" id="btn-redraw">다시 뽑기</button>
+            <button type="button" class="btn-secondary" id="btn-copy">운세 복사</button>
+          </div>
+          <button type="button" class="btn-link" id="btn-peek">나머지 두 장 보기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="first-draw-bar" id="first-draw-bar" hidden>
+        <span class="first-draw-label" id="first-draw-text"></span>
+        <button type="button" class="btn-link-subtle" id="btn-restore-first">다시 보기</button>
+      </div>
+      <p class="footer-note">하루의 작은 쉼표가 되기를 바랍니다 · 오늘의 그림 운세</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
